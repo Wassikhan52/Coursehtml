@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سائبر سیکورٹی کورس - داخلہ فارم (اپ گریڈڈ)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071026;--card:rgba(255,255,255,0.03);--accent:#00e0ff;--accent2:#7b61ff;--muted:#9aa4b2}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:'Jameel Noori Nastaleeq', Nastaleeq, serif;background:radial-gradient(1200px 600px at 10% 10%, rgba(123,97,255,0.08), transparent), linear-gradient(180deg,#071026 0%, #071a2a 100%);color:#e8f3ff}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+    .card{width:100%;max-width:1100px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));backdrop-filter:blur(8px);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 12px 40px rgba(2,6,23,0.6);display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#031023;font-size:22px}
+    h1{margin:0;font-size:26px}
+    .lead{color:var(--muted);margin-top:6px}
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:15px;margin-bottom:6px}
+    input, textarea, select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:14px}
+    textarea{min-height:86px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .full{grid-column:1/-1}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .chip.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#031023}
+    .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#041226;font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    .right{padding:12px;border-left:1px dashed rgba(255,255,255,0.03)}
+    .stat{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.03)}
+    .tiny{font-size:12px}
+    .actions{display:flex;gap:8px}
+    nav{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+    .tab{padding:8px 12px;border-radius:8px;cursor:pointer}
+    .tab.active{background:rgba(255,255,255,0.03)}
+
+    /* subtle floating animation */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .logo{animation:floaty 4s ease-in-out infinite}
+
+    /* responsive */
+    @media (max-width:980px){.card{grid-template-columns:1fr}.right{border-left:none;border-top:1px dashed rgba(255,255,255,0.03);margin-top:8px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="سائبر سیکورٹی اپ گریڈ فارم">
+      <div>
+        <div class="brand"><div class="logo">CS</div><div><h1>سائبر سیکورٹی کورس — داخلہ فارم (اپ گریڈ)</h1><div class="lead">OTP ویریفیکیشن، فائل اپلوڈ، اور ایڈمن پینل کے ساتھ۔</div></div></div>
+
+        <nav aria-label="tab navigation">
+          <div class="tab active" data-tab="student">طالب داخلہ</div>
+          <div class="tab" data-tab="admin">ایڈمن لاگ ان</div>
+        </nav>
+
+        <!-- STUDENT FORM -->
+        <section id="student" class="panel">
+          <form id="admissionForm" autocomplete="on">
+            <div class="row">
+              <div>
+                <label for="name">نامِ طالب</label>
+                <input id="name" name="name" type="text" placeholder="پورا نام" required>
+              </div>
+              <div>
+                <label for="dob">تاریخِ پیدائش</label>
+                <input id="dob" name="dob" type="date" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="phone">فون نمبر (OTP کے لئے)</label>
+                <input id="phone" name="phone" type="tel" placeholder="+92 3XX XXXXXXX" required>
+              </div>
+              <div>
+                <label for="email">ای میل (اختیاری)</label>
+                <input id="email" name="email" type="email" placeholder="example@mail.com">
+              </div>
+            </div>
+
+            <div>
+              <label for="education">تعلیمی قابلیت</label>
+              <select id="education" name="education"><option value="matric">میٹرک</option><option value="fsc">ایف ایس سی/آئی سی ایس</option><option value="bachelor">بیچلر</option><option value="other">دوسرا</option></select>
+            </div>
+
+            <div>
+              <label>کورس منتخب کریں</label>
+              <div class="chips" id="courseOptions">
+                <div class="chip" data-value="basic">بنیادی</div>
+                <div class="chip" data-value="network">نیٹ ورک</div>
+                <div class="chip" data-value="ethical">ایتھیکل ہیکنگ</div>
+                <div class="chip" data-value="forensics">فارنزکس</div>
+              </div>
+            </div>
+
+            <div>
+              <label for="resume">سی وی / دستاویز اپلوڈ (اختیاری)</label>
+              <input id="resume" type="file" accept="application/pdf,image/*">
+              <div class="muted tiny">فائل 5MB تک</div>
+            </div>
+
+            <div class="full">
+              <label for="experience">پچھلا تجربہ / نوٹس</label>
+              <textarea id="experience" name="experience" placeholder="کوئی خاص معلومات اگر ہیں تو لکھیں"></textarea>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" id="sendOtpBtn" type="button">OTP بھیجیں</button>
+              <button class="btn" id="submitBtn" type="submit" disabled>فارم جمع کریں</button>
+              <button id="clearBtn" type="button" class="tab">فارم صاف کریں</button>
+            </div>
+
+            <div id="recaptcha-container"></div>
+            <div id="otpSection" style="display:none;margin-top:8px">
+              <label for="otp">OTP درج کریں</label>
+              <input id="otp" type="text" placeholder="6 ہندسوں کا OTP">
+              <div style="display:flex;gap:8px;margin-top:6px"><button id="verifyOtpBtn" class="btn" type="button">OTP تصدیق</button></div>
+            </div>
+
+            <p id="message" class="muted tiny" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <!-- ADMIN LOGIN -->
+        <section id="admin" class="panel" style="display:none">
+          <div style="margin-bottom:10px">
+            <label for="adminEmail">ایڈمن ای میل</label>
+            <input id="adminEmail" type="email" placeholder="admin@example.com">
+          </div>
+          <div style="margin-bottom:10px">
+            <label for="adminPass">پاس ورڈ</label>
+            <input id="adminPass" type="password" placeholder="پاس ورڈ">
+          </div>
+          <div style="display:flex;gap:8px"><button id="adminLoginBtn" class="btn">لاگ ان</button><button id="adminLogoutBtn" class="tab" style="display:none">لاگآؤٹ</button></div>
+
+          <div id="adminMessage" class="muted tiny" style="margin-top:8px"></div>
+
+          <!-- Admin panel container -->
+          <div id="adminPanel" style="display:none;margin-top:12px">
+            <div class="stat"><strong>ایڈمن پینل</strong><div class="muted">درج شدہ درخواستیں نیچے دکھیں — کسی کو قبول یا رد کریں۔</div></div>
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <button id="refreshBtn" class="tab">تازہ کریں</button>
+              <button id="exportBtn" class="tab">ایکسپورٹ CSV</button>
+            </div>
+            <div id="applications"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="right">
+        <div class="stat"><strong>رازداری</strong><div class="muted">آپ کی معلومات صرف کورس انتظامیہ کے لئے استعمال ہوں گی۔</div></div>
+        <div class="stat"><strong>درج کاری کی حالت</strong><div class="muted" id="seatStatus">آن لائن رجسٹریشن جاری ہے</div></div>
+        <div class="stat"><strong>Firebase ہدایات</strong><div class="muted tiny">نیچے دی گئی فائل میں اپنی firebaseConfig ڈالیں۔ Firestore, Storage, اور Authentication (Phone & Email) فعال کریں۔ 'admins' کلیکشن میں ایڈمن یوزرز شامل کریں۔</div></div>
+
+        <div style="margin-top:10px">
+          <pre style="background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);overflow:auto">// firebaseConfig: اپنی Firebase تفصیلات یہاں ڈالیں</pre>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js';
+    import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, getDocs, doc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js';
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js';
+    import { getStorage, ref as sref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js';
+
+    // ---- REPLACE WITH YOUR FIREBASE CONFIG ----
+  const firebaseConfig = {
+  apiKey: "AIzaSyDu1sspUfTK96dzrW3OM0SLXbVnyvhWYLs",
+  authDomain: "videocall-4c2a7.firebaseapp.com",
+  projectId: "videocall-4c2a7",
+  storageBucket: "videocall-4c2a7.firebasestorage.app",
+  messagingSenderId: "144492518137",
+  appId: "1:144492518137:web:c3262e1b323d722472e028",
+  measurementId: "G-7GEPRJN57K"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const storage = getStorage(app);
+
+    // UI refs
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(t=>t.addEventListener('click', ()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      panels.forEach(p=>p.style.display='none');
+      document.getElementById(t.dataset.tab).style.display='block';
+    }));
+
+    // chips
+    const chips = document.querySelectorAll('.chip');
+    let selected = [];
+    chips.forEach(c=>c.addEventListener('click', ()=>{
+      const v=c.dataset.value;
+      if(selected.includes(v)){selected=selected.filter(x=>x!==v);c.classList.remove('active')}else{selected.push(v);c.classList.add('active')}
+    }));
+
+    // elements
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+    const otpSection = document.getElementById('otpSection');
+    const submitBtn = document.getElementById('submitBtn');
+    const message = document.getElementById('message');
+    const resumeInput = document.getElementById('resume');
+
+    let confirmationResult = null;
+    let verifiedPhone = null;
+    // setup recaptcha
+    window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {size:'invisible'}, auth);
+
+    sendOtpBtn.addEventListener('click', async ()=>{
+      const phone = document.getElementById('phone').value.trim();
+      if(!phone){message.textContent='فون نمبر درج کریں';return}
+      message.textContent='OTP بھیجا جا رہا ہے...';
+      try{
+        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        otpSection.style.display='block';
+        message.textContent='OTP بھیج دیا گیا ہے، براۓ مہربانی 6 ہندسوں کا کوڈ درج کریں۔';
+      } catch(err){console.error(err);message.textContent='OTP بھیجنے میں خرابی: '+ (err.message||err.code)}
+    });
+
+    verifyOtpBtn.addEventListener('click', async ()=>{
+      const code = document.getElementById('otp').value.trim();
+      if(!code || !confirmationResult){message.textContent='پہلے OTP بھیجیں';return}
+      message.textContent='OTP تصدیق ہو رہی ہے...';
+      try{
+        const res = await confirmationResult.confirm(code);
+        verifiedPhone = res.user.phoneNumber;
+        message.textContent='فون نمبر تصدیق ہوگیا۔ فارم بھیجنے کے لئے تیار۔';
+        submitBtn.disabled=false;
+      } catch(err){console.error(err);message.textContent='OTP غلط ہے یا ختم ہوگیا۔ دوبارہ کوشش کریں۔'}
+    });
+
+    // submit form
+    document.getElementById('admissionForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if(!verifiedPhone){message.textContent='براہِ کرم فون نمبر ویریفائی کریں۔';return}
+      submitBtn.disabled=true;message.textContent='فارم جمع کیا جا رہا ہے...';
+      const name = document.getElementById('name').value.trim();
+      const dob = document.getElementById('dob').value;
+      const email = document.getElementById('email').value.trim() || null;
+      const education = document.getElementById('education').value;
+      const experience = document.getElementById('experience').value.trim() || null;
+
+      let fileUrl = null;
+      const file = resumeInput.files[0];
+      try{
+        if(file){
+          if(file.size > 5*1024*1024){message.textContent='فائل بہت بڑی ہے (زیادہ سے زیادہ 5MB)'; submitBtn.disabled=false; return}
+          const storageRef = sref(storage, `resumes/${Date.now()}_${file.name}`);
+          const snap = await uploadBytes(storageRef, file);
+          fileUrl = await getDownloadURL(sref(storage, snap.ref.fullPath));
+        }
+      } catch(err){console.error(err);message.textContent='فائل اپلوڈ میں خرابی'; submitBtn.disabled=false; return}
+
+      const data = {name,dob,phone:verifiedPhone,email,education,courses:selected,experience,fileUrl,submittedAt:serverTimestamp(),status:'pending'};
+      try{
+        await addDoc(collection(db,'admissions'), data);
+        message.style.color='lightgreen';message.textContent='شکریہ! آپ کا فارم کامیابی سے جمع ہوگیا۔ ہمارے عملہ جلد رابطہ کرے گا۔';
+        document.getElementById('admissionForm').reset();selected=[];chips.forEach(c=>c.classList.remove('active'));verifiedPhone=null;submitBtn.disabled=true;otpSection.style.display='none';
+      } catch(err){console.error(err);message.textContent='فارم جمع کرنے میں مسئلہ آیا'}
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', ()=>{document.getElementById('admissionForm').reset();selected=[];chips.forEach(c=>c.classList.remove('active'));message.textContent='';otpSection.style.display='none';submitBtn.disabled=true;verifiedPhone=null});
+
+    // ADMIN LOGIN
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+    const adminPanel = document.getElementById('adminPanel');
+    const adminMessage = document.getElementById('adminMessage');
+
+    adminLoginBtn.addEventListener('click', async ()=>{
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if(!email || !pass){adminMessage.textContent='ای میل اور پاس ورڈ درج کریں';return}
+      adminMessage.textContent='لاگ ان ہو رہا ہے...';
+      try{
+        const userCred = await signInWithEmailAndPassword(auth, email, pass);
+        // check admins collection for uid
+        const q = query(collection(db,'admins'));
+        const snap = await getDocs(q);
+        const admins = snap.docs.map(d=>d.data().uid);
+        if(!admins.includes(userCred.user.uid)){
+          adminMessage.textContent='اس اکاؤنٹ کو ایڈمن اجازت نہیں۔'; await signOut(auth); return;
+        }
+        adminMessage.textContent='کامیابی! ایڈمن پینل لوڈ ہو رہا ہے۔';
+        adminLoginBtn.style.display='none';adminLogoutBtn.style.display='inline-block';adminPanel.style.display='block';
+        loadApplications();
+      } catch(err){console.error(err);adminMessage.textContent='لاگ ان میں خرابی: '+(err.message||err.code)}
+    });
+
+    adminLogoutBtn.addEventListener('click', async ()=>{await signOut(auth);adminLoginBtn.style.display='inline-block';adminLogoutBtn.style.display='none';adminPanel.style.display='none';adminMessage.textContent='لاگ آؤٹ ہوگیا۔'});
+
+    // load applications
+    const applications = document.getElementById('applications');
+    async function loadApplications(){applications.innerHTML='لوڈ ہو رہا ہے...';
+      try{
+        const q = query(collection(db,'admissions'), orderBy('submittedAt','desc'));
+        const snap = await getDocs(q);
+        if(snap.empty){applications.innerHTML='<div class="muted">کوئی درخواست نہیں</div>';return}
+        applications.innerHTML='';
+        snap.forEach(docSnap=>{
+          const d = docSnap.data();
+          const id = docSnap.id;
+          const el = document.createElement('div');el.className='stat';
+          el.innerHTML = `<div style=\"display:flex;justify-content:space-between;align-items:center\"><div><strong>${escapeHtml(d.name||'---')}</strong><div class=\"muted tiny\">${escapeHtml(d.phone||'---')} • ${escapeHtml(d.email||'')} </div></div><div style=\"display:flex;gap:8px\"><button data-id=\"${id}\" class=\"tab acceptBtn\">قبول</button><button data-id=\"${id}\" class=\"tab rejectBtn\">رد</button><button data-id=\"${id}\" class=\"tab delBtn\">حذف</button></div></div><div style=\"margin-top:8px\"><div class=\"muted tiny\">تعلیم: ${escapeHtml(d.education||'---')} • کورس: ${escapeHtml((d.courses||[]).join(', '))}</div><div class=\"muted tiny\" style=\"margin-top:6px\">نوٹس: ${escapeHtml(d.experience||'---')}</div>${d.fileUrl?`<div style=\"margin-top:6px\"><a href=\"${d.fileUrl}\" target=\"_blank\" class=\"muted tiny\">دستاویز دیکھیں</a></div>`:''}</div>`;
+          applications.appendChild(el);
+        });
+        // attach handlers
+        document.querySelectorAll('.acceptBtn').forEach(b=>b.addEventListener('click', async (e)=>{const id=e.target.dataset.id; await updateDoc(doc(db,'admissions',id),{status:'accepted'}); loadApplications();}));
+        document.querySelectorAll('.rejectBtn').forEach(b=>b.addEventListener('click', async (e)=>{const id=e.target.dataset.id; await updateDoc(doc(db,'admissions',id),{status:'rejected'}); loadApplications();}));
+        document.querySelectorAll('.delBtn').forEach(b=>b.addEventListener('click', async (e)=>{const id=e.target.dataset.id; if(confirm('کیا آپ واقعی حذف کرنا چاہتے ہیں؟')){await deleteDoc(doc(db,'admissions',id)); loadApplications();}}));
+      } catch(err){console.error(err);applications.innerHTML='<div class="muted">درآمد میں خرابی</div>'}
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadApplications);
+
+    // export CSV
+    document.getElementById('exportBtn').addEventListener('click', async ()=>{
+      try{
+        const q = query(collection(db,'admissions'), orderBy('submittedAt','desc'));
+        const snap = await getDocs(q);
+        const rows = [];
+        snap.forEach(s=>{const d=s.data();rows.push({name:d.name,phone:d.phone,email:d.email,education:d.education,courses:(d.courses||[]).join('|'),status:d.status,submittedAt:d.submittedAt?d.submittedAt.toDate():''})});
+        const csv = toCsv(rows);
+        const blob = new Blob([csv],{type:'text/csv'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');a.href=url;a.download='admissions.csv';a.click();URL.revokeObjectURL(url);
+      } catch(err){console.error(err);adminMessage.textContent='ایکسپورٹ ناکام'}
+    });
+
+    // helper: escape
+    function escapeHtml(str){if(!str) return '';return String(str).replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m];});}
+
+    function toCsv(rows){if(rows.length===0) return '';
+      const keys = Object.keys(rows[0]);
+      const lines = [keys.join(',')];
+      rows.forEach(r=>{lines.push(keys.map(k=>`"${String(r[k]||'').replace(/"/g,'""')}"`).join(','))});
+      return lines.join('
+');
+    }
+
+    // small init: hide admin panel until login
+    document.getElementById('adminPanel').style.display='none';
+
+  </script>
+</body>
+</html>

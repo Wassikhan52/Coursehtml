@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ایڈمن پینل — سائبر سیکورٹی داخلہ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071026;--accent:#00e0ff;--accent2:#7b61ff;--muted:#9aa4b2}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:'Jameel Noori Nastaleeq', Nastaleeq, serif;background:linear-gradient(180deg,#071026,#071a2a);color:#e8f3ff}
+    .wrap{min-height:100vh;padding:22px;display:flex;flex-direction:column;gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(2,6,23,0.6)}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#031023;font-weight:700}
+    h1{margin:0;font-size:20px}
+    .controls{display:flex;gap:8px;align-items:center}
+    input[type=text], input[type=email], select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#041226;font-weight:700}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:14px}
+    .panel{padding:12px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:right;font-size:14px}
+    th{color:var(--muted);font-size:13px}
+    .smallbtn{padding:6px 8px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .status-pill{padding:6px 8px;border-radius:999px;font-size:13px}
+    .status-pending{background:rgba(255,255,255,0.02)}
+    .status-accepted{background:rgba(0,200,120,0.12);color:#bfffdc}
+    .status-rejected{background:rgba(255,80,80,0.10);color:#ffd6d6}
+    .rightbar .stat{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-bottom:8px}
+    .loginBox{display:flex;flex-direction:column;gap:8px;max-width:360px}
+    .center{display:flex;align-items:center;justify-content:center}
+    @media (max-width:920px){.grid{grid-template-columns:1fr}.controls{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card top">
+      <div class="brand">
+        <div class="logo">CS</div>
+        <div>
+          <h1>ایڈمن پینل — داخلہ درخواستیں</h1>
+          <div class="muted">یہاں سے آپ تمام درخواستیں دیکھ اور ان کا اسٹیٹس تبدیل کر سکتے ہیں</div>
+        </div>
+      </div>
+
+      <div class="controls" id="authArea">
+        <!-- وقتی طور پر لاگ ان فارم یہاں آئے گا یا لاگ آؤٹ بٹن -->
+        <div class="loginBox" id="loginBox">
+          <input id="adminEmail" type="email" placeholder="ایڈمن ای میل">
+          <input id="adminPass" type="password" placeholder="پاس ورڈ">
+          <div style="display:flex;gap:8px">
+            <button id="adminLoginBtn">لاگ ان</button>
+            <button id="adminLogoutBtn" style="display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit">لاگ آؤٹ</button>
+          </div>
+          <div id="adminMsg" class="muted" style="font-size:13px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel card">
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="searchInput" type="text" placeholder="نام، فون یا ای میل تلاش کریں">
+          <select id="filterStatus"><option value="">تمام اسٹیٹس</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select>
+          <button id="refreshBtn">تازہ کریں</button>
+          <button id="exportBtn">CSV ایکسپورٹ</button>
+        </div>
+
+        <table id="dataTable" aria-live="polite">
+          <thead>
+            <tr><th>نام</th><th>فون</th><th>ای میل</th><th>کورس</th><th>فائل</th><th>تاریخ</th><th>اسٹیٹس</th><th>عمل</th></tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="8" class="muted center">لاگ ان کریں یا 'تازہ کریں' دبائیں</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="rightbar card">
+        <div class="stat"><strong>ہدایات</strong><div class="muted" style="margin-top:6px">ایڈمن کو ای میل/پاسورڈ سے لاگ ان کریں۔ ایڈمن UID کو Firestore میں `admins` کلیکشن میں ڈال کر اضافی سیکیورٹی لگا سکتے ہیں۔</div></div>
+        <div class="stat"><strong>Quick Filters</strong>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="smallbtn" id="filterPending">Pending</button>
+            <button class="smallbtn" id="filterAccepted">Accepted</button>
+            <button class="smallbtn" id="filterRejected">Rejected</button>
+          </div>
+        </div>
+        <div class="stat"><strong>تفصیل</strong><div class="muted" style="margin-top:6px">ہر قطار میں 'قبول'، 'رد' اور 'حذف' کے بٹن ہوں گے۔ فائل موجود ہو تو 'دستاویز دیکھیں' لنک دستیاب ہوگا۔</div></div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js';
+    import { getFirestore, collection, getDocs, query, orderBy, where, doc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js';
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js';
+
+    // ====== اپنی Firebase کنفیگ یہاں ڈالیں ======
+      const firebaseConfig = {
+  apiKey: "AIzaSyDu1sspUfTK96dzrW3OM0SLXbVnyvhWYLs",
+  authDomain: "videocall-4c2a7.firebaseapp.com",
+  projectId: "videocall-4c2a7",
+  storageBucket: "videocall-4c2a7.firebasestorage.app",
+  messagingSenderId: "144492518137",
+  appId: "1:144492518137:web:c3262e1b323d722472e028",
+  measurementId: "G-7GEPRJN57K"
+};
+    // ==============================================
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // UI عناصر
+    const tableBody = document.getElementById('tableBody');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const searchInput = document.getElementById('searchInput');
+    const filterStatus = document.getElementById('filterStatus');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+    const adminMsg = document.getElementById('adminMsg');
+
+    let allRows = []; // مقامی طور پر ڈیٹا رکھیں گے
+
+    // لاگ ان ہینڈلر
+    adminLoginBtn.addEventListener('click', async ()=>{
+      const email = document.getElementById('adminEmail').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if(!email || !pass){adminMsg.textContent='ای میل اور پاس ورڈ درج کریں'; return;}
+      adminMsg.textContent='لاگ ان ہو رہا ہے...';
+      try{
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        adminMsg.textContent = 'کامیابی: لوڈنگ...';
+        // (اختیاری) یہاں آپ admins کلیکشن سے UID چیک کر سکتے ہیں
+        await loadApplications();
+      } catch(err){console.error(err); adminMsg.textContent = 'لاگ ان ناکام: '+(err.message || err.code);}
+    });
+
+    adminLogoutBtn.addEventListener('click', async ()=>{
+      await signOut(auth);
+      adminMsg.textContent = 'لاگ آؤٹ ہو گیا';
+    });
+
+    // آتھن اسٹیٹ چیک
+    onAuthStateChanged(auth, user=>{
+      if(user){
+        adminLoginBtn.style.display='none';
+        adminLogoutBtn.style.display='inline-block';
+        document.getElementById('loginBox').style.display='none';
+        adminMsg.textContent = 'خوش آمدید — آپ لاگ ان ہیں۔';
+      } else {
+        adminLoginBtn.style.display='inline-block';
+        adminLogoutBtn.style.display='none';
+        document.getElementById('loginBox').style.display='flex';
+      }
+    });
+
+    // ڈیٹا لوڈ کریں
+    async function loadApplications(){
+      tableBody.innerHTML = '<tr><td colspan="8" class="muted center">لوڈ ہو رہا ہے...</td></tr>';
+      try{
+        const q = query(collection(db,'admissions'), orderBy('submittedAt','desc'));
+        const snap = await getDocs(q);
+        allRows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderTable(allRows);
+      } catch(err){
+        console.error(err);
+        tableBody.innerHTML = '<tr><td colspan="8" class="muted center">ڈیٹا لوڈ کرنے میں مسئلہ</td></tr>';
+      }
+    }
+
+    function renderTable(rows){
+      if(!rows.length){ tableBody.innerHTML = '<tr><td colspan="8" class="muted center">کوئی درخواست موجود نہیں</td></tr>'; return; }
+      const q = searchInput.value.trim().toLowerCase();
+      const statusFilter = filterStatus.value;
+      const filtered = rows.filter(r=>{
+        if(statusFilter && r.status !== statusFilter) return false;
+        if(!q) return true;
+        const hay = (r.name||'') + ' ' + (r.phone||'') + ' ' + (r.email||'') + ' ' + (r.courses||[]).join(' ');
+        return hay.toLowerCase().includes(q);
+      });
+
+      tableBody.innerHTML = filtered.map(r=>{
+        const courses = (r.courses||[]).join(', ');
+        const dateStr = r.submittedAt && r.submittedAt.toDate ? r.submittedAt.toDate().toLocaleString() : '';
+        const fileLink = r.fileUrl ? `<a href="${r.fileUrl}" target="_blank" class="muted">دستاویز</a>` : '';
+        const statusClass = r.status === 'accepted' ? 'status-accepted' : (r.status === 'rejected' ? 'status-rejected' : 'status-pending');
+        return `<tr>
+          <td>${escapeHtml(r.name||'—')}</td>
+          <td>${escapeHtml(r.phone||'—')}</td>
+          <td>${escapeHtml(r.email||'')}</td>
+          <td>${escapeHtml(courses)}</td>
+          <td>${fileLink}</td>
+          <td>${escapeHtml(dateStr)}</td>
+          <td><span class="status-pill ${statusClass}">${escapeHtml(r.status||'pending')}</span></td>
+          <td style="white-space:nowrap">
+            <button class="smallbtn acceptBtn" data-id="${r.id}">قبول</button>
+            <button class="smallbtn rejectBtn" data-id="${r.id}">رد</button>
+            <button class="smallbtn delBtn" data-id="${r.id}">حذف</button>
+          </td>
+        </tr>`;
+      }).join('');
+      attachRowHandlers();
+    }
+
+    function attachRowHandlers(){
+      document.querySelectorAll('.acceptBtn').forEach(b=>b.addEventListener('click', async (e)=>{
+        const id = e.target.dataset.id;
+        if(!confirm('کیا آپ اس درخواست کو قبول کرنا چاہتے ہیں؟')) return;
+        await updateDoc(docRef(id), { status: 'accepted' });
+        await loadApplications();
+      }));
+      document.querySelectorAll('.rejectBtn').forEach(b=>b.addEventListener('click', async (e)=>{
+        const id = e.target.dataset.id;
+        if(!confirm('کیا آپ اس درخواست کو رد کرنا چاہتے ہیں؟')) return;
+        await updateDoc(docRef(id), { status: 'rejected' });
+        await loadApplications();
+      }));
+      document.querySelectorAll('.delBtn').forEach(b=>b.addEventListener('click', async (e)=>{
+        const id = e.target.dataset.id;
+        if(!confirm('کیا آپ واقعی حذف کرنا چاہتے ہیں؟ یہ مستقل ہوگا۔')) return;
+        await deleteDoc(docRef(id));
+        await loadApplications();
+      }));
+    }
+
+    function docRef(id){ return doc(db,'admissions', id); }
+
+    // ایونٹس
+    refreshBtn.addEventListener('click', loadApplications);
+    searchInput.addEventListener('input', ()=>renderTable(allRows));
+    filterStatus.addEventListener('change', ()=>renderTable(allRows));
+    document.getElementById('filterPending').addEventListener('click', ()=>{ filterStatus.value='pending'; renderTable(allRows);});
+    document.getElementById('filterAccepted').addEventListener('click', ()=>{ filterStatus.value='accepted'; renderTable(allRows);});
+    document.getElementById('filterRejected').addEventListener('click', ()=>{ filterStatus.value='rejected'; renderTable(allRows);});
+
+    // CSV ایکسپورٹ
+    exportBtn.addEventListener('click', ()=>{
+      const rows = allRows.map(r=>({
+        name: r.name||'','phone': r.phone||'','email': r.email||'','education': r.education||'',
+        courses: (r.courses||[]).join('|'),'status': r.status||'','submittedAt': (r.submittedAt && r.submittedAt.toDate)? r.submittedAt.toDate().toISOString() : ''
+      }));
+      const csv = toCsv(rows);
+      const blob = new Blob([csv],{type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'admissions_admin.csv'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    function toCsv(rows){
+      if(!rows.length) return '';
+      const keys = Object.keys(rows[0]);
+      const lines = [keys.join(',')];
+      rows.forEach(r => {
+        lines.push(keys.map(k => `"${String(r[k]||'').replace(/"/g,'""')}"`).join(','));
+      });
+      return lines.join('\n');
+    }
+
+    // حفاظت: سادہ HTML escape
+    function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    // ابتدائی حالت
+    tableBody.innerHTML = '<tr><td colspan="8" class="muted center">براہِ مہربانی لاگ ان کریں یا تازہ کریں</td></tr>';
+  </script>
+</body>
+</html>
